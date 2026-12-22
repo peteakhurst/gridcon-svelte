@@ -1,3 +1,7 @@
+<script lang="ts">
+  let paused = $state(false);
+</script>
+
 <section id="top" class="hero">
   <video
     src="/video/hero.mp4"
@@ -6,6 +10,7 @@
     muted
     loop
     playsinline
+    bind:paused
   ></video>
 
   <div class="words">
@@ -15,6 +20,10 @@
   </div>
 
   <p class="label scroll">Scroll ↓</p>
+
+  <button class="label pause" onclick={() => (paused = !paused)}>
+    {paused ? "Play" : "Pause"}
+  </button>
 </section>
 
 <style>
@@ -57,5 +66,27 @@
     left: 50%;
     translate: -50%;
     color: var(--white);
+  }
+
+  .pause {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 16px;
+    min-height: var(--tap);
+    padding-inline: 14px;
+    border: 1px solid var(--white);
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+  }
+
+  @media (width <= 760px) {
+    .hero {
+      min-height: 70svh;
+    }
+
+    video {
+      width: 100%;
+    }
   }
 </style>

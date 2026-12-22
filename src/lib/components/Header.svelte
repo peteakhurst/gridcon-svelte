@@ -6,9 +6,21 @@
     { href: "#projects", label: "Projects" },
     { href: "#about", label: "About" },
   ];
+
+  let scrolled = $state(false);
+
+  $effect(() => {
+    const onScroll = () => {
+      scrolled = window.scrollY > 0;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+
+    return () => window.removeEventListener("scroll", onScroll);
+  });
 </script>
 
-<header class="container">
+<header class="container" class:scrolled>
   <a class="logo" href="#top" aria-label="Gridcon Concrete Structures, home">
     <span class="logo-mark"><Logo width="128" /></span>
     <span class="logo-text">Concrete<br />Structures</span>
@@ -29,8 +41,17 @@
     justify-content: space-between;
     align-items: center;
     padding-block: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--white);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
   }
 
+  header.scrolled {
+    border-bottom-color: var(--charcoal);
+  }
   nav {
     display: flex;
     align-items: center;
