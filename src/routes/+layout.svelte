@@ -7,6 +7,7 @@
   import type { LayoutProps } from "./$types";
 
   import Header from "#lib/components/Header.svelte";
+  import Footer from "#lib/components/Footer.svelte";
   let { children }: LayoutProps = $props();
 </script>
 
@@ -21,3 +22,4 @@
 <main id="main">
   {@render children()}
 </main>
+<Footer />

@@ -3,7 +3,7 @@
 :root {
   /* Brand */
   --orange: #ff9900;
-  --charcoal: #333333;
+  --charcoal: #262626;
   --footer: #242323;
   --link-hover: #b85c00;
 
@@ -17,30 +17,30 @@
   --footer-muted: #b5b1aa;
 
   /* Fonts */
-  --font-body: 'Archivo Variable', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --font-logo: 'Russo One', Impact, sans-serif;
+  --font-body: "Archivo Variable", Arial, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-logo: "Russo One", Impact, sans-serif;
 
   /* Type sizes */
-  --text-hero: clamp(2.125rem, 8.6vw, 9.375rem);  /* 34-150px */
-  --text-stat: clamp(4rem, 8vw, 7.5rem);          /* 64-120px */
-  --text-cta: clamp(2.5rem, 5vw, 5rem);           /* 40-80px */
-  --text-list: clamp(2.5rem, 5vw, 4.5rem);        /* 40-72px */
-  --text-h1: clamp(2rem, 4.2vw, 3.875rem);        /* 32-62px */
-  --text-h2: clamp(1.875rem, 3.6vw, 3.375rem);    /* 30-54px */
-  --text-h2-sm: clamp(1.75rem, 3vw, 2.75rem);     /* 28-44px */
-  --text-tag: 1.625rem;                           /* 26px */
-  --text-base: 1rem;                              /* 16px */
-  --text-sm: 0.875rem;                            /* 14px */
-  --text-label: 0.75rem;                          /* 12px */
+  --text-hero: clamp(2.125rem, 8.6vw, 9.375rem); /* 34-150px */
+  --text-stat: clamp(4rem, 8vw, 7.5rem); /* 64-120px */
+  --text-cta: clamp(2.5rem, 5vw, 5rem); /* 40-80px */
+  --text-list: clamp(2.5rem, 5vw, 4.5rem); /* 40-72px */
+  --text-h1: clamp(2rem, 4.2vw, 3.875rem); /* 32-62px */
+  --text-h2: clamp(1.875rem, 3.6vw, 3.375rem); /* 30-54px */
+  --text-h2-sm: clamp(1.75rem, 3vw, 2.75rem); /* 28-44px */
+  --text-tag: 1.625rem; /* 26px */
+  --text-base: 1rem; /* 16px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-label: 0.75rem; /* 12px */
 
   /* Space */
-  --gutter: clamp(0.75rem, 1.2vw, 1.25rem);       /* 12-20px */
-  --section-top: 1rem;                            /* 16px */
-  --section-bottom: 7.5rem;                       /* 120px */
-  --stack: 2.5rem;                                /* 40px */
-  --gap: 0.625rem;                                /* 10px */
-  --tap: 2.75rem;                                 /* 44px */
+  --gutter: clamp(0.75rem, 1.2vw, 1.25rem); /* 12-20px */
+  --section-top: 1rem; /* 16px */
+  --section-bottom: 7.5rem; /* 120px */
+  --stack: 2.5rem; /* 40px */
+  --gap: 0.625rem; /* 10px */
+  --tap: 2.75rem; /* 44px */
 }
 
 *,
@@ -54,6 +54,7 @@
 }
 
 html {
+  scroll-padding-top: 80px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -78,9 +79,15 @@ h3,
   line-height: 1.06;
 }
 
-h1 { font-size: var(--text-h1); }
-h2 { font-size: var(--text-h2); }
-h3 { font-size: var(--text-tag); }
+h1 {
+  font-size: var(--text-h1);
+}
+h2 {
+  font-size: var(--text-h2);
+}
+h3 {
+  font-size: var(--text-tag);
+}
 
 img,
 video,
@@ -156,7 +163,9 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 
   *,
   *::before,
