@@ -41,6 +41,8 @@
     width: min(72%, 1040px);
     aspect-ratio: 3 / 2;
     object-fit: cover;
+    /* Grey and dimmed, so the orange words stand out over any footage */
+    filter: grayscale(1) brightness(0.4);
   }
 
   /* The three words sit on top of the video, spread across the full width */

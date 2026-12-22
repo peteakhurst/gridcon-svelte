@@ -1,7 +1,14 @@
 <script lang="ts">
+  // Placeholder photos from Unsplash: swap for Gridcon's own project photos.
+  import elsternwick from "#lib/assets/photos/project-elsternwick.jpg";
+  import caulfield from "#lib/assets/photos/project-caulfield.jpg";
+  import prahran from "#lib/assets/photos/project-prahran.jpg";
+
   const projects = [
     {
       name: "Elsternwick",
+      src: elsternwick,
+      alt: "Workers levelling concrete on an upper floor of an apartment building",
       meta: "Apartments · 5 levels · VIC",
       stat: "4,500m²",
       statLabel: "Floor space across five levels of structure",
@@ -10,6 +17,8 @@
     },
     {
       name: "Caulfield",
+      src: caulfield,
+      alt: "Construction workers finishing a concrete floor",
       meta: "Apartments · D&C basement · VIC",
       stat: "26",
       statLabel: "Apartments over a design & construct basement",
@@ -18,6 +27,8 @@
     },
     {
       name: "Prahran",
+      src: prahran,
+      alt: "Multi-level concrete frame under construction",
       meta: "Residential · Penthouse · VIC",
       stat: "3+1",
       statLabel: "Residences topped by a two-level penthouse",
@@ -53,7 +64,7 @@
 
   <div class="layout">
     <div class="card">
-      <div class="photo" role="img" aria-label="Photo of the {project.name} project to come"></div>
+      <img class="photo" src={project.src} alt={project.alt} />
       <p class="label">{project.name}</p>
       <p class="label meta">{project.meta}</p>
     </div>
@@ -116,7 +127,9 @@
   }
 
   .photo {
+    width: 100%;
     aspect-ratio: 3 / 4;
+    object-fit: cover;
     background: var(--photo-bg);
     margin-bottom: 8px;
   }

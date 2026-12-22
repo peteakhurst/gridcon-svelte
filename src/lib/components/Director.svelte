@@ -28,7 +28,9 @@
     </div>
   </div>
 
-  <img src={portrait} alt="Griffen Richards, director of Gridcon" loading="lazy" />
+  <div class="portrait">
+    <img src={portrait} alt="Griffen Richards, director of Gridcon" loading="lazy" />
+  </div>
 </section>
 
 <style>
@@ -75,11 +77,26 @@
     border: 1px solid var(--border);
   }
 
-  img {
-    width: 100%;
-    height: 100%;
+  /* The photo has its circle cut into a #333333 square, so the panel uses the
+     same charcoal and the circle sits on it seamlessly. */
+  .portrait {
+    display: grid;
+    place-items: center;
     min-height: 640px;
+    padding: var(--stack);
+    background: var(--charcoal);
+  }
+
+  img {
+    width: min(100%, 560px);
+    aspect-ratio: 1;
     object-fit: cover;
-    background: var(--photo-bg);
+  }
+
+  @media (width <= 760px) {
+    .text,
+    .portrait {
+      min-height: auto;
+    }
   }
 </style>

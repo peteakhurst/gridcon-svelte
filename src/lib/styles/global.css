@@ -3,14 +3,14 @@
 :root {
   /* Brand */
   --orange: #ff9900;
-  --charcoal: #262626;
-  --footer: #242323;
+  --charcoal: #333333;
+  --footer: var(--charcoal);
   --link-hover: #b85c00;
 
   /* Neutrals */
   --white: #ffffff;
   --panel: #edebe7;
-  --photo-bg: #d9d5ce;
+  --photo-bg: var(--panel);
   --border: #cfcbc4;
   --muted: #6b675f;
   --footer-line: #55524d;
