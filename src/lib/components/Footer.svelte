@@ -41,7 +41,11 @@
       </div>
     </div>
 
-    <Logo class="big-logo" aria-hidden="true" />
+    <!-- Two copies stacked: the white one wipes across the orange on hover -->
+    <div class="big-logo" aria-hidden="true">
+      <Logo />
+      <Logo class="wipe" />
+    </div>
   </div>
 </footer>
 
@@ -96,9 +100,24 @@
     color: var(--footer-muted);
   }
 
-  .inner :global(.big-logo) {
-    width: 100%;
-    height: auto;
+  .big-logo {
+    display: grid;
     color: var(--orange);
+
+    & :global(svg) {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: auto;
+    }
+
+    & :global(.wipe) {
+      color: var(--white);
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    &:hover :global(.wipe) {
+      clip-path: inset(0 0 0 0);
+    }
   }
 </style>
