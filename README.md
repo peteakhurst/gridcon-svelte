@@ -1,5 +1,7 @@
 # Gridcon Concrete Structures: website rebuild
 
+**Live site: [gridcon-svelte.netlify.app](https://gridcon-svelte.netlify.app)**
+
 A one-page site for Gridcon, a Melbourne concrete structure contractor (basements, suspended slabs, formwork), replacing their Wix site. The art direction takes cues from editorial construction sites like Built Environs: condensed bold type, small mono labels, hairline rules and one loud brand colour, Gridcon's orange.
 
 Built with **SvelteKit 3 + Svelte 5 (runes)**, prerendered to static HTML and deployed on **Netlify**.
