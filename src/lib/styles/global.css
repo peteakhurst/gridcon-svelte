@@ -141,12 +141,30 @@ a:hover {
   text-transform: uppercase;
 }
 
-/* The 9px square that sits before a label */
+/* Section heading marker: three stacked squares, like the levels of a building.
+   Drawn with one gradient so it stays a single empty span in the markup. */
 .square {
+  --size: 5px;
+  --gap: 2px;
+  --c: var(--square, var(--orange));
   flex: none;
+  width: var(--size);
+  height: calc(var(--size) * 3 + var(--gap) * 2);
+  background: linear-gradient(
+    to top,
+    var(--c) 0 var(--size),
+    transparent var(--size) calc(var(--size) + var(--gap)),
+    var(--c) calc(var(--size) + var(--gap)) calc(var(--size) * 2 + var(--gap)),
+    transparent calc(var(--size) * 2 + var(--gap)) calc(var(--size) * 2 + var(--gap) * 2),
+    var(--c) calc(var(--size) * 2 + var(--gap) * 2)
+  );
+}
+
+/* Buttons and links keep the single 9px square */
+.square.single {
   width: 9px;
   height: 9px;
-  background: var(--square, var(--orange));
+  background: var(--c);
 }
 
 .skip-link {
