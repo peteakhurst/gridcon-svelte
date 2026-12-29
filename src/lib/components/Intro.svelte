@@ -9,7 +9,7 @@
   </p>
 
   <a class="label pill" href="#about">
-    <span class="pill-text"><span class="square"></span>About</span>
+    <span class="pill-text">About</span>
     <span aria-hidden="true">↗</span>
   </a>
 </section>
