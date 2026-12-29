@@ -1,5 +1,6 @@
 <script lang="ts">
   import Logo from "#lib/components/Logo.svelte";
+  import { business, addressLine } from "#lib/business.ts";
 
   const links = [
     { href: "#services", label: "Services" },
@@ -32,12 +33,12 @@
       <div>
         <p class="label"><span class="square"></span>Get in touch</p>
         <address>
-          <a href="mailto:griffen@gridconvic.com.au">griffen@gridconvic.com.au</a><br />
-          <a href="tel:+61433335444">+61 433 335 444</a><br />
-          49 Capella Crescent, Moorabbin VIC 3189<br />
-          <a href="https://www.instagram.com/gridcon_vic/" rel="noopener">Instagram</a>
+          <a href="mailto:{business.email}">{business.email}</a><br />
+          <a href={business.phone.href}>{business.phone.display}</a><br />
+          {addressLine}<br />
+          <a href={business.instagram}>Instagram</a>
         </address>
-        <p class="abn">ABN 86 689 850 093</p>
+        <p class="abn">ABN {business.abn}</p>
       </div>
     </div>
 
