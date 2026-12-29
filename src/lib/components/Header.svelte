@@ -60,7 +60,7 @@
     </ul>
 
     <a class="label enquire" href="#contact" onclick={closeMenu}>
-      <span class="square single"></span>Enquire ↗
+      Enquire ↗
     </a>
   </nav>
 </header>
