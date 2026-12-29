@@ -1,3 +1,17 @@
 [build]
 	command = "npm run build"
 	publish = "build"
+
+[build.environment]
+	NODE_VERSION = "22"
+
+# Old Wix page URLs now live as sections on the one page
+[[redirects]]
+	from = "/projects"
+	to = "/#projects"
+	status = 301
+
+[[redirects]]
+	from = "/contact"
+	to = "/#contact"
+	status = 301

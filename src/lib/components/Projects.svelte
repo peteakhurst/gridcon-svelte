@@ -1,8 +1,8 @@
 <script lang="ts">
-  // Placeholder photos from Unsplash: swap for Gridcon's own project photos.
-  import elsternwick from "#lib/assets/photos/project-elsternwick.jpg";
-  import caulfield from "#lib/assets/photos/project-caulfield.jpg";
-  import prahran from "#lib/assets/photos/project-prahran.jpg";
+  // Placeholder photos from Unsplash (concept build): swap for Gridcon's own project photos.
+  import elsternwick from "#lib/assets/photos/project-elsternwick.jpg?enhanced";
+  import caulfield from "#lib/assets/photos/project-caulfield.jpg?enhanced";
+  import prahran from "#lib/assets/photos/project-prahran.jpg?enhanced";
 
   const projects = [
     {
@@ -41,12 +41,13 @@
   let tabs: HTMLButtonElement[] = [];
   let project = $derived(projects[active]);
 
+  // WAI-ARIA tabs pattern: arrow keys move between tabs, Home/End jump to the ends
   function onKeydown(event: KeyboardEvent) {
     const keys: Record<string, number> = {
-      ArrowDown: 1,
       ArrowRight: 1,
-      ArrowUp: -1,
+      ArrowDown: 1,
       ArrowLeft: -1,
+      ArrowUp: -1,
     };
     let next: number;
     if (event.key in keys) next = (active + keys[event.key] + projects.length) % projects.length;
@@ -59,41 +60,58 @@
   }
 </script>
 
-<section id="projects" class="container">
-  <p class="label"><span class="square"></span>Projects</p>
+<section id="projects" class="container" aria-labelledby="projects-heading">
+  <div class="top">
+    <h2 id="projects-heading" class="label"><span class="square"></span>Projects</h2>
 
-  <div class="layout">
+    <div class="tabs" role="tablist" aria-label="Projects">
+      {#each projects as item, i}
+        <button
+          bind:this={tabs[i]}
+          id="project-tab-{i}"
+          class="label tab"
+          class:active={i === active}
+          type="button"
+          role="tab"
+          aria-selected={i === active}
+          aria-controls="project-panel"
+          aria-label={item.name}
+          tabindex={i === active ? 0 : -1}
+          onclick={() => (active = i)}
+          onkeydown={onKeydown}
+        >
+          0{i + 1}
+        </button>
+      {/each}
+    </div>
+  </div>
+
+  <!-- One panel holds the whole project: photo, name, story and stat -->
+  <div
+    class="layout"
+    role="tabpanel"
+    id="project-panel"
+    aria-labelledby="project-tab-{active}"
+    tabindex="0"
+  >
     <div class="card">
-      <img class="photo" src={project.src} alt={project.alt} />
-      <p class="label">{project.name}</p>
+      {#key active}
+        <enhanced:img
+          class="photo"
+          src={project.src}
+          alt={project.alt}
+          sizes="(min-width: 760px) 366px, 100vw"
+        />
+      {/key}
+      <h3 class="label">{project.name}</h3>
       <p class="label meta">{project.meta}</p>
     </div>
 
-    <div class="panel" role="tabpanel" id="project-panel" aria-labelledby="project-tab-{active}">
+    <div class="panel">
       <p class="story">{project.story}</p>
       <div>
         <p class="heading stat">{project.stat}</p>
         <p class="label">{project.statLabel}</p>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="Projects" aria-orientation="vertical">
-        {#each projects as item, i}
-          <button
-            bind:this={tabs[i]}
-            id="project-tab-{i}"
-            class="label tab"
-            class:active={i === active}
-            role="tab"
-            aria-selected={i === active}
-            aria-controls="project-panel"
-            aria-label={item.name}
-            tabindex={i === active ? 0 : -1}
-            onclick={() => (active = i)}
-            onkeydown={onKeydown}
-          >
-            0{i + 1}
-          </button>
-        {/each}
       </div>
     </div>
   </div>
@@ -112,6 +130,44 @@
     margin: 0;
   }
 
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Section label: keep the small mono look, not the big h2 style */
+  h2.label,
+  h3.label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 400;
+    font-stretch: normal;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+  }
+
+  .tab {
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    border: 1px solid var(--charcoal);
+    background: transparent;
+    color: var(--charcoal);
+    cursor: pointer;
+
+    &.active {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+  }
+
   .layout {
     display: flex;
     flex-wrap: wrap;
@@ -128,6 +184,7 @@
 
   .photo {
     width: 100%;
+    height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
     background: var(--photo-bg);
@@ -139,11 +196,9 @@
   }
 
   .panel {
-    position: relative;
     flex: 999 1 420px;
     min-height: 620px;
     padding: 12px;
-    padding-right: calc(12px + var(--tap) + 12px);
     background: var(--panel);
     display: flex;
     flex-direction: column;
@@ -161,30 +216,6 @@
     font-size: var(--text-stat);
     line-height: 0.9;
     margin-bottom: 8px;
-  }
-
-  .tabs {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .tab {
-    justify-content: center;
-    width: var(--tap);
-    height: var(--tap);
-    border: 1px solid var(--charcoal);
-    background: transparent;
-    color: var(--charcoal);
-    cursor: pointer;
-
-    &.active {
-      background: var(--orange);
-      border-color: var(--orange);
-    }
   }
 
   @media (width <= 760px) {

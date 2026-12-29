@@ -1,5 +1,5 @@
 <script lang="ts">
-  import portrait from "#lib/assets/photos/director-griffen-richards.jpg";
+  import portrait from "#lib/assets/photos/director-griffen-richards.jpg?enhanced";
 
   const quals = [
     "Diploma, Project Management",
@@ -29,7 +29,13 @@
   </div>
 
   <div class="portrait">
-    <img src={portrait} alt="Griffen Richards, director of Gridcon" loading="lazy" />
+    <enhanced:img
+      class="photo"
+      src={portrait}
+      alt="Griffen Richards, director of Gridcon"
+      sizes="(min-width: 900px) 560px, 100vw"
+      loading="lazy"
+    />
   </div>
 </section>
 
@@ -87,8 +93,9 @@
     background: var(--charcoal);
   }
 
-  img {
+  .photo {
     width: min(100%, 560px);
+    height: auto;
     aspect-ratio: 1;
     object-fit: cover;
   }

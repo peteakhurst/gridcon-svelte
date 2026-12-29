@@ -1,8 +1,8 @@
 <script lang="ts">
-  import designConstruct from "#lib/assets/photos/service-design-construct.jpg";
-  import basements from "#lib/assets/photos/service-basements.jpg";
-  import slabs from "#lib/assets/photos/service-suspended-slabs.jpg";
-  import formwork from "#lib/assets/photos/service-formwork.jpg";
+  import designConstruct from "#lib/assets/photos/service-design-construct.jpg?enhanced";
+  import basements from "#lib/assets/photos/service-basements.jpg?enhanced";
+  import slabs from "#lib/assets/photos/service-suspended-slabs.jpg?enhanced";
+  import formwork from "#lib/assets/photos/service-formwork.jpg?enhanced";
 
   const services = [
     { name: "Design & Construct", src: designConstruct, alt: "Concrete structure under construction on a Gridcon site" },
@@ -28,7 +28,13 @@
     {#each services as service}
       <li>
         <a href="#contact">
-          <img src={service.src} alt={service.alt} loading="lazy" />
+          <enhanced:img
+            class="photo"
+            src={service.src}
+            alt={service.alt}
+            sizes="(min-width: 1100px) 25vw, (min-width: 520px) 50vw, 100vw"
+            loading="lazy"
+          />
           <h3 class="tag">{service.name}</h3>
         </a>
       </li>
@@ -81,8 +87,9 @@
     background: var(--photo-bg);
   }
 
-  img {
+  .photo {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
   }

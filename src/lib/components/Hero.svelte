@@ -1,16 +1,45 @@
 <script lang="ts">
-  let paused = $state(false);
+  // The video is decorative. It is already cropped, greyed and dimmed in the
+  // file itself, so no CSS filter is needed. It only plays when the visitor
+  // hasn't asked for reduced motion or reduced data; otherwise the poster shows.
+  let video: HTMLVideoElement | undefined = $state();
+  let paused = $state(true);
+
+  $effect(() => {
+    if (!video) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const saveData =
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ?? false;
+
+    const sync = () => {
+      if (reduceMotion.matches || saveData) video?.pause();
+      else video?.play().catch(() => {}); // autoplay can still be blocked; the button lets them start it
+    };
+    sync();
+    reduceMotion.addEventListener("change", sync);
+    return () => reduceMotion.removeEventListener("change", sync);
+  });
+
+  function toggle() {
+    if (!video) return;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  }
 </script>
 
 <section id="top" class="hero">
   <video
+    bind:this={video}
+    bind:paused
     src="/video/hero.mp4"
     poster="/video/hero-poster.jpg"
-    autoplay
+    width="960"
+    height="640"
     muted
     loop
     playsinline
-    bind:paused
+    preload="none"
+    aria-hidden="true"
   ></video>
 
   <div class="words">
@@ -19,9 +48,14 @@
     <span class="heading">Formwork</span>
   </div>
 
-  <p class="label scroll">Scroll ↓</p>
+  <p class="label scroll" aria-hidden="true">Scroll ↓</p>
 
-  <button class="label pause" onclick={() => (paused = !paused)}>
+  <button
+    class="label pause"
+    type="button"
+    onclick={toggle}
+    aria-label={paused ? "Play background video" : "Pause background video"}
+  >
     {paused ? "Play" : "Pause"}
   </button>
 </section>
@@ -41,8 +75,7 @@
     width: min(72%, 1040px);
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    /* Grey and dimmed, so the orange words stand out over any footage */
-    filter: grayscale(1) brightness(0.4);
+    background: #1f1f1f;
   }
 
   /* The three words sit on top of the video, spread across the full width */
@@ -80,6 +113,11 @@
     background: transparent;
     color: var(--white);
     cursor: pointer;
+
+    &:hover {
+      background: var(--white);
+      color: var(--charcoal);
+    }
   }
 
   @media (width <= 760px) {
